@@ -14,13 +14,13 @@ The database contains five tables:
 - **products:** Contains product names, brands, categories, cocoa percentages, and weights.
 - **customers:** Contains customer information such as age, gender, and most importantly for my questions loyalty membership.
 - **stores:** Contains store names, locations, and store types.
-- **calendar:** Contains the usual.
+- **calendar:** Contains date, month, year, day, week, and day of week.
 
 The sales table connects to the other four tables through their corresponding ID or date columns.
 
 ## Data Cleaning
 
-Before diving in I checked the dataset for missing or duplicate ids, and sales records that didn't match the other tables. there were 9,764 sales transactions referencing two product idss that were missing from the products table they were P0000 and P0201. So I removed these transactions to keep the product relationships consistent and work easier for myself.
+Before diving in I checked the dataset for missing or duplicate ids and sales records that didn't match the other tables. there were 9,764 sales transactions referencing two product ids that were missing from the products table they were P0000 and P0201. So I removed these transactions to keep the product relationships consistent and work easier for myself.
 
 ## SQL Analysis
 
