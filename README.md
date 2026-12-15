@@ -4,7 +4,7 @@ This is me Structured Query Language final project analyzing a chocolate sales d
 
 ## Project Overview
 
-For my SQL final project, I chose a chocolate sales dataset covering 2023 and 2024. The dataset contains information about chocolate products, customers, stores, and sales transactions. I wanted to explore which products generate the most revenue, which countries are the most profitable, and whether customer loyalty affects spending. I used SQLite and DBeaver to organize the data into five tables and analyze it using SQL queries.
+For my SQL final project, I chose a chocolate sales dataset covering 2023 and 2024. The dataset contains information about chocolate products, customers, stores, and sales transactions. I wanted to explore which products generate the most revenue, which countries are the most profitable, and whether customer loyalty affects spending. I used SQLite and DBeaver to organize the data into five tables from the 5 csv provided from Kaggle and analyze it using SQL queries.
 
 ## Database Structure
 
