@@ -4,7 +4,7 @@ This is me Structured Query Language final project analyzing a chocolate sales d
 
 ## Project Overview
 
-For my SQL final project, I chose a chocolate sales dataset covering 2023 and 2024. The dataset contains information about chocolate products, customers, stores, and sales transactions. I wanted to explore which products generate the most revenue, which countries are the most profitable, and whether customer loyalty affects spending. I used SQLite and DBeaver to organize the data into five tables from the 5 csv provided from Kaggle and analyze it using SQL queries.
+For my SQL final project I chose a chocolate sales dataset covering 2023 and 2024. The dataset contains information about products, customers, stores, and sales transactions. I wanted to explore which products generate the most revenue, which countries are the most profitable, and whether customer loyalty affects spending. I used SQLite and DBeaver to organize the data into 5 tables from the 5 csv provided from Kaggle and analyze it using SQL queries.
 
 ## Database Structure
 
@@ -12,36 +12,56 @@ The database contains five tables:
 
 - **sales:** Contains transaction information such as order dates, quantities, revenue, costs, and profit.
 - **products:** Contains product names, brands, categories, cocoa percentages, and weights.
-- **customers:** Contains customer information such as age, gender, and loyalty membership.
+- **customers:** Contains customer information such as age, gender, and most importantly for my questions loyalty membership.
 - **stores:** Contains store names, locations, and store types.
-- **calendar:** Contains date information, including years, months, and days.
+- **calendar:** Contains the usual.
 
 The sales table connects to the other four tables through their corresponding ID or date columns.
 
 ## Data Cleaning
 
-Before starting my analysis, I checked the dataset for missing ID values, duplicate IDs, and sales records that didn't match the other tables.
-
-I found 9,764 sales transactions referencing two product IDs that were missing from the products table: P0000 and P0201.
-
-I removed these transactions to keep the product relationships consistent. This reduced the sales table from 1,000,000 records to 990,236 records.
-
-Removing these transactions also means their revenue and profit are excluded from the analysis.
+Before diving in I checked the dataset for missing or duplicate ids, and sales records that didn't match the other tables. there were 9,764 sales transactions referencing two product idss that were missing from the products table they were P0000 and P0201. So I removed these transactions to keep the product relationships consistent and work easier for myself.
 
 ## SQL Analysis
 
-### Query 1: Which Chocolate Products Generate the Most Revenue?
+### Q1 which products generate the most revenue?
 
-**Purpose:**
+The top-selling products generated relatively similar amounts of revenue with several products earning around $129,000–$132,000 but #1 pulling through by just $15 was dark chocolate with 60% cocoa!
 
-I wanted to find out which chocolate products generated the most revenue. I used an INNER JOIN to connect the sales and products tables, then used SUM to calculate the total revenue for each product.
+### Q2 which countries generate the most profit?
 
-**Findings:**
+Canada generated the most profit at $2,013,945.16 followed by the UK at $1,911,788.83 and ouch Germany generated the least profit with $1,212,037.62.
 
-The top-selling products generated relatively similar amounts of revenue, with several products earning around $129,000–$132,000.
+One interesting finding was how close the USA and France were with only about a $1,047 difference in total profit. Canada also stood out by being the only one to make over $2 million. The results also showed that multiple chocolate varieties, including milk, white, dark, truffle, and praline chocolate, showed up in the final results meaning theres not just one dominant flavor.
 
-The results also showed that multiple chocolate varieties, including milk, white, dark, truffle, and praline chocolate, appeared among the highest-revenue products.
+###  Q3 who spends more money loyalty or non loyalty memebers?
 
-This suggests that revenue is spread across several chocolate varieties rather than being concentrated in just one type.
+I had a hunch that non loyalty members would spend more and as luck would have it the results proved that was the case! Nonmembers spent an average of $25.52 per transaction while loyalty members spent $25.45. (many of the numbers/conclusions are small in this dataset) and in this case using python to find the correl we get Correlation: -0.0022! which is incredible small an non significant. However this doesn't tell us whether loyalty members purchase more frequently or spend more overall.
 
-*Note: The highest-revenue product still needs to be confirmed from the first row of the query results.*
+### Q4 which chocolate categories sell the most units?
+
+Praline chocolate sold the most units at 784,435, followed by white chocolate at 714,967 and dark chocolate at 623,247.
+
+One unexpected thing was that milk chocolate sold the fewest at 385,619. I would have thought milk chocolate would have been one of the most popular flavors but nevertheless the results showed otherwise.
+
+###  Q5 (the big one) what products generate above and beyond results?
+
+For this query, I wanted to identify which items generated more revenue than the average product. I used a subquery to calculate the average product revenue and then used a having filter to filter out products that were below that average. The query returned 91 out of 200 products with above average results! Dark Chocolate 60% generated the most revenue at $131,813.61, followed by Truffle Chocolate 80% at $131,799.85. An excellent learning moment came from this query where I noticed that several products shared the same name which showed me why using product IDs is highly important when grouping data.
+
+### Q6 (bonus question) do chocolate lovers aka loyalty members buy more chocolate on the weekends?
+
+Sunday had the highest number of chocolate units sold to loyalty members at 214,595 which means they do indeed to their stocking up on the weekends!
+
+<img width="1089" height="590" alt="image" src="https://github.com/user-attachments/assets/737a9e64-c507-4e86-86c5-3e3a68ec4543" />
+
+And as part of this bonus question I exported the results and imported them into Python. I made a bar chart showing the total chocolate units purchased by loyalty members on each day of the week. Because the totals were so similar I adjusted the minimum value of the y axis to make the differences much easier to see.
+
+# Conclusion
+
+This project helped me practice using SQL to analyze a large dataset and understand how relational databases connect information across multiple tables.
+
+I gained more experience with JOIN operations, filtering, aggregation functions, GROUP BY, and subqueries.
+
+I also learned the importance of checking data quality before beginning an analysis, especially when working with multiple tables that share related IDs.
+
+One of my favorite parts of the project was using Python to visualize the results of my bonus SQL query. It was interesting to combine two different tools I've learned in class to better understand the data.
