@@ -56,12 +56,6 @@ Sunday had the highest number of chocolate units sold to loyalty members at 214,
 
 And as part of this bonus question I exported the results and imported them into Python. I made a bar chart showing the total chocolate units purchased by loyalty members on each day of the week. Because the totals were so similar I adjusted the minimum value of the y axis to make the differences much easier to see.
 
-# Conclusion
+# What I Learned
 
-This project helped me practice using SQL to analyze a large dataset and understand how relational databases connect information across multiple tables.
-
-I gained more experience with JOIN operations, filtering, aggregation functions, GROUP BY, and subqueries.
-
-I also learned the importance of checking data quality before beginning an analysis, especially when working with multiple tables that share related IDs.
-
-One of my favorite parts of the project was using Python to visualize the results of my bonus SQL query. It was interesting to combine two different tools I've learned in class to better understand the data.
+This project helped me practice using SQL to analyze a large dataset and understand how relational databases connect information across multiple tables. I gained more experience with join operations, filtering, agg functions, group by, and subqueries. One of the biggest things I think I learned was the importance of checking data quality before beginning an analysis especially when working with multiple tables that share related IDs. One of my favorite parts of the project was tagging on some python use to visualize and help with some other functions. It was fun to combine what I've learned so far to prepare myself for the future.
